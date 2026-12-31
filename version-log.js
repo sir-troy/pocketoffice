@@ -3,6 +3,13 @@ window.USEFUL_VERSION_LOG = {
   "app": "Pocket Office",
   "entries": [
     {
+      "version": "1.2",
+      "date": "2026-12-31",
+      "notes": [
+        "A smoother start-up animation: it stays until the page is ready"
+      ]
+    },
+    {
       "version": "1.1",
       "date": "2026-12-29",
       "notes": [

@@ -1,14 +1,24 @@
 # Pocket Office
 
-Documents, spreadsheets, presentations and PDFs in the browser. Multi-file app (js/, css/, lib/, fonts/), no build step.
+Your free office, right in the browser.
 
-Status: DRAFT (draft + hidden in tools.js), counted as "coming soon" on the homepage. Not deployed until Troy says go.
-Will live at: https://pocketoffice.useful-indeed.com/
+**Live:** https://pocketoffice.useful-indeed.com
 
-- index.html has a strict Content-Security-Policy (own files only): no Google Analytics, no AdSense and no Google Fonts work here. That is the privacy promise of the app. Decide before launch.
-- The Windows and Mac apps (1.2.3, made from this site) are in WORKSPACE-do-not-upload/test-installers/. The "Get the app" buttons use GitHub Releases: run deploy/release-pocketoffice-app.ps1 after every new build.
-- css/splash.css + js/splash.js = start-up animation: once per visit on the website (not when a file is being opened), every launch in the desktop apps. Its markup is at the top of body in index.html.
-- desktop-source/ (Electron) is in WORKSPACE-do-not-upload/originals/pocketoffice/.
-- js/pdf.js = the PDF app (all MyPDF tools in one viewer). It uses lib/pdf*.js, lib/pdf-lib and lib/qpdf*, the same copies as MyPDF. The page policy allows 'wasm-unsafe-eval' and blob: only for qpdf (passwords); nothing can still be sent out.
-- js/anim.js = PowerPoint animations and transitions: read, play, write.
-- After adding a file, add it to FILES in sw.js and raise the number in V.
+Pocket Office is a small office suite that runs in your browser. You can write documents, build spreadsheets with formulas and charts, make presentations with speaker notes, and read, sign, join, split, lock and convert PDFs. It opens and saves Word, Excel, PowerPoint and PDF files, comes with 30 templates such as resumes, budgets and invoices, and keeps working without internet after the first visit.
+
+## How to use
+
+1. Choose New document, New spreadsheet or New presentation, or pick a template.
+2. To continue an existing file, press Open a file or drop it on the page.
+3. For a PDF, press PDF tools and choose what you need, such as signing, joining or adding a password.
+4. Work as usual. Everything saves by itself in this browser.
+5. Press Download to save it as a Word, Excel, PowerPoint or PDF file.
+6. Use Back up everything now and then to keep a copy of all your files.
+
+## Privacy
+
+Everything runs in your browser. Your documents, spreadsheets, presentations, PDFs and settings are saved in this browser (IndexedDB and local storage) on this device only. Clearing site data deletes them, so keep a backup of anything important.
+
+Part of [useful-indeed](https://useful-indeed.com) — a growing shelf of small, free web tools.
+
+© 2026 useful-indeed. All rights reserved.

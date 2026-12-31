@@ -6,6 +6,8 @@
   if (seen || (location.hash && !window.pocketApp)) s.remove(); else {
     const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, on = ['pointerdown', 'keydown', 'wheel', 'touchmove']; let done = false;
     const end = () => { if (done) return; done = true; on.forEach(n => removeEventListener(n, end, true)); s.classList.add('go'); setTimeout(() => s.remove(), 460) };
-    on.forEach(n => addEventListener(n, end, { capture: true, passive: true })); setTimeout(end, calm ? 900 : 3050);
+    on.forEach(n => addEventListener(n, end, { capture: true, passive: true })); 
+    // leave only when the page behind it is drawn, so nobody sees an empty screen (at most 8 seconds)
+    const t0 = performance.now(), wait = () => { if (document.querySelector('#app')?.childElementCount || performance.now() - t0 > 8000) end(); else setTimeout(wait, 60) }; setTimeout(wait, calm ? 700 : 2700);
   }
 }
